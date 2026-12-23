@@ -1,242 +1,110 @@
-# 🛒 Ecommerce Multi‑Vendor Platform
 
-![Java](https://img.shields.io/badge/Java-SpringBoot-6DB33F?logo=springboot&logoColor=white)
-![React](https://img.shields.io/badge/React-TypeScript-3178C6?logo=react&logoColor=white)
-![Database](https://img.shields.io/badge/DB-MySQL-4479A1?logo=mysql&logoColor=white)
-![Auth](https://img.shields.io/badge/Auth-JWT-informational)
-![Status](https://img.shields.io/badge/Status-In_Progress-yellow)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
+# Java Full-Stack E-Commerce Application
 
-An advanced **multi‑vendor e‑commerce** web application with a **Spring Boot** backend and a **React + TypeScript** frontend.  
-Supports **customers, sellers, and admins** with authentication, product/catalog management, checkout with **Razorpay/Stripe**, analytics, and more.
+A full-stack multi-vendor e-commerce application built using **React, Spring Boot, and MySQL**, designed to provide a seamless online shopping experience with secure authentication, product management, and order processing.
 
----
+## 🚀 Tech Stack
 
-## 📁 Monorepo Layout
+**Frontend**
+- React
+- HTML, CSS
+- Vite
 
-```
-Ecommerce-react-spring-boot/
-├─ Ecomm-react-tsx-frontend/     # React + TypeScript app (Redux Toolkit, MUI, Tailwind)
-└─ Ecomm-springboot-backend/      # Spring Boot REST API (JWT, Spring Security, MySQL)
-```
+**Backend**
+- Java 17
+- Spring Boot
+- Spring Data JPA
+- Spring Security
+- Hibernate
+- Maven
 
----
+**Database**
+- MySQL
 
-## 🧰 Tools
+## ✨ Key Features
 
-- IntelliJ IDEA • VS Code • Node.js • MySQL
-
-## 🧱 Tech Stack
-
-### Backend
-- Spring Boot, Spring Security, JWT
-- Java Mail Sender
-- MySQL (JPA/Hibernate)
-
-### Frontend
-- React (TypeScript)
-- Redux Toolkit, React Router DOM, Axios
-- Tailwind CSS, MUI
-- React Chart
-- Formik + Yup
-
-### Payments
-- **Razorpay** (India)
-- **Stripe** (International)
-
----
-
-## ✨ Features
-
-### 👤 Customer
-- Chatbot for queries (order history, cart, product details)
-- Browse products with **filter, sort, pagination**
-- Cart: add/update/remove
-- Checkout: **coupons**, **addresses**, **Razorpay/Stripe**
-- Orders: view/cancel
-- Account management
-- Wishlist (add/remove)
-- Reviews & ratings
-
-### 🛍️ Seller
-- Dashboard with **earnings graphs** (today / last 7 days / last 12 months)
-- Reports: sales, earnings, refunds, cancellations
-- Product CRUD
+- User registration and authentication
+- Product browsing and management
+- Multi-vendor architecture
+- Shopping cart and wishlist functionality
 - Order management
-- Payment & transaction history
-- Profile management
+- Secure backend APIs
+- Database integration using Spring Data JPA and Hibernate
 
-### 🛠️ Admin
-- Admin dashboard
-- Seller approval/suspension
-- Coupon CRUD
-- Home page management
-- Deal/promo management
+## ⚙️ Getting Started
 
----
+### Prerequisites
+- Java 17
+- Node.js and npm
+- MySQL
+- Maven 3.9+
 
-## 🗂️ Core Entities (ER Overview)
+### 1. Clone the repository
 
-```mermaid
-erDiagram
-  User ||--o{ Address : has
-  User ||--o{ Order : places
-  User ||--o{ Review : writes
-  User ||--o{ Transaction : performs
-  User ||--|| Wishlist : "has 1"
-  User ||--|| Cart : "has 1"
-
-  Cart ||--o{ CartItem : contains
-  CartItem }o--|| Product : refers
-
-  Product }o--|| Category : belongs_to
-  Product ||--o{ Review : receives
-  Product }o--|| Seller : offered_by
-
-  Order ||--o{ OrderItem : contains
-  OrderItem }o--|| Product : refers
-  Order }o--|| Address : ships_to
-  PaymentOrder ||--o{ Order : includes
-
-  Coupon }o--o{ User : used_by
-
-  Seller ||--o{ Product : sells
-  Seller ||--o{ Transaction : participates_in
-  Seller ||--|| SellerReport : "has 1"
-
-  VerificationCode ||--|| User : "may belong to"
-  VerificationCode ||--|| Seller : "may belong to"
+```bash
+git clone https://github.com/YOUR-USERNAME/Java-Fullstack.git
+cd Java-Fullstack
 ```
 
-> _Note: Diagram is indicative; actual fields/constraints live in the code._
+### 2. Backend Setup
 
----
-
-## 🚀 Getting Started
-
-### 1) Backend (Spring Boot)
+Navigate to the backend directory:
 
 ```bash
 cd Ecomm-springboot-backend
-
-# If using Maven Wrapper (recommended)
-./mvnw spring-boot:run    # Linux/macOS
-# or
-mvn spring-boot:run       # Windows if mvnw not available
 ```
 
-Create `src/main/resources/application.properties`:
+Configure your MySQL database credentials and other required properties in:
 
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/ecommerce_multi_vendor?useSSL=false&serverTimezone=UTC
-spring.datasource.username=YOUR_DB_USER
-spring.datasource.password=YOUR_DB_PASSWORD
+`src/main/resources/application.properties`
 
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
+Run the Spring Boot application:
 
-# JWT
-app.jwt.secret=change-me
-app.jwt.expiration-ms=86400000
-
-# Mail (configure if needed)
-spring.mail.host=smtp.gmail.com
-spring.mail.port=587
-spring.mail.username=YOUR_EMAIL
-spring.mail.password=YOUR_APP_PASSWORD
-spring.mail.properties.mail.smtp.auth=true
-spring.mail.properties.mail.smtp.starttls.enable=true
-
-# Payment keys (use env vars / config server for production)
-razorpay.key_id=YOUR_RAZORPAY_KEY
-razorpay.key_secret=YOUR_RAZORPAY_SECRET
-stripe.secret_key=YOUR_STRIPE_SECRET
+```bash
+mvn spring-boot:run
 ```
 
-### 2) Frontend (React + TS)
+Backend runs at:
+
+`http://localhost:5454`
+
+### 3. Frontend Setup
+
+Open another terminal and navigate to:
 
 ```bash
 cd Ecomm-react-tsx-frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
-npm run dev   # http://localhost:5173 or http://localhost:3000 depending on tooling
 ```
 
-Create `.env` (example):
+Start the development server:
 
-```env
-VITE_API_BASE_URL=http://localhost:8080/api
-VITE_RAZORPAY_KEY_ID=YOUR_RAZORPAY_PUBLIC_KEY
-VITE_STRIPE_PK=YOUR_STRIPE_PUBLISHABLE_KEY
-```
-
----
-
-## 🔌 API & Integration Flow (High Level)
-
-1. **React UI action** → 2. **Axios call to /api/** →  
-3. **Spring Service + Repository** → 4. **MySQL** →  
-5. **JSON response** → 6. **Redux/Component state** → 7. **Render UI**
-
----
-
-## 🧪 Scripts
-
-**Frontend**
 ```bash
-npm run dev       # start dev server
-npm run build     # production build
-npm run preview   # preview production build
+npm run dev
 ```
 
-**Backend (Maven)**
-```bash
-mvn spring-boot:run
-mvn test
-mvn package
-```
+Frontend runs at:
 
----
+`http://localhost:5173`
 
-## 🛣️ Roadmap
+## 📁 Project Structure
 
-- [x] MySQL setup
-- [x] First API & entity models
-- [x] Spring Security (login/signup) + JWT
-- [x] Services & Controllers
-- [x] API testing
-- [ ] Full frontend integration
-- [ ] Seller/admin advanced dashboards
-- [ ] Production hardening (Docker, CI/CD, metrics, logs)
+```text
+Java-Fullstack/
+│
+├── Ecomm-springboot-backend/
+│   ├── src/
+│   └── pom.xml
+│
+└── Ecomm-react-tsx-frontend/
+    ├── src/
+    ├── public/
+    └── package.json
 
----
+Radhika Malviya
 
-## 📸 Screenshots
-
-### Homepage
-![Homepage](assets/images/homepage.png)
-
-### Login Page
-![Login](assets/images/login.png):
-
----
-
-## 🔐 Security Notes
-
-- Store secrets in environment variables or a vault (never commit keys).
-- Use HTTPS in production.
-- Validate & sanitize all inputs (backend + frontend).
-- Apply CORS rules to allowed origins only.
-
----
-
-## 🤝 Contributing
-
-1. Fork → create feature branch → commit → open PR.  
-2. Prefer small, focused changes.  
-3. Add/adjust tests when touching business logic.
-
----
-
-## 📄 License
-
-MIT — see `LICENSE` for details.
